@@ -1,0 +1,120 @@
+:root {
+  --content-max-width: 960px;
+  --primary: #093c5d;
+  --secondary: #3b7597;
+  --accent: #6fd1d7;
+  --highlight: #5df8d8;
+  --bg: #f2fbfc;
+  --surface: #ffffff;
+  --surface2: #eef9fb;
+  --surface3: #dff7f8;
+  --border: rgba(9, 60, 93, 0.14);
+  --border2: rgba(59, 117, 151, 0.24);
+  --text: #093c5d;
+  --text-secondary: #3b7597;
+  --muted: rgba(9, 60, 93, 0.62);
+  --shadow-sm: 0 2px 10px rgba(9, 60, 93, 0.08);
+  --shadow-md: 0 8px 24px rgba(9, 60, 93, 0.12);
+  --shadow-lg: 0 18px 48px rgba(9, 60, 93, 0.18);
+  --radius: 14px;
+
+  /* Backward-compatible aliases for existing inline styles. */
+  --navy: var(--primary);
+  --steel: var(--secondary);
+  --gold: var(--highlight);
+  --cream: #e9fffd;
+}
+
+/* === RESET === */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === BASE (Mobile First) === */
+html {
+  font-size: 15px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Fira Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(
+      circle at 15% 85%,
+      rgba(93, 248, 216, 0.2) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 88% 12%,
+      rgba(111, 209, 215, 0.28) 0%,
+      transparent 42%
+    ),
+    linear-gradient(135deg, rgba(9, 60, 93, 0.04), transparent 38%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+h1,
+h2,
+h3,
+.heading-font {
+  font-family: "League Spartan", "Fira Sans", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: "Fira Sans", "Inter", sans-serif;
+}
+
+button {
+  cursor: pointer;
+  min-height: 44px;
+}
+
+input {
+  font-size: 16px;
+}
+
+/* === TABLET & DESKTOP === */
+@media (min-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+
+  input {
+    font-size: 0.875rem;
+  }
+}
+
+/* === ANIMATIONS === */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
